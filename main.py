@@ -23,11 +23,17 @@ FORMULA = (
 
 
 def main() -> None:
+    # Gate check, mirroring the competition gate: 1-1000 UTF-8 characters,
+    # not only whitespace. Fail loudly instead of writing an invalid entry.
+    text = FORMULA.strip()
+    if not 1 <= len(text) <= 1000:
+        raise SystemExit(f"formula length {len(text)} outside gate 1-1000")
     out_dir = os.environ.get("OUTPUT_DIR", "/output/entry.txt")
     out_path = out_dir if out_dir.endswith("entry.txt") else os.path.join(out_dir, "entry.txt")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(FORMULA)
+    print(f"wrote {len(FORMULA)} chars to {out_path}")
 
 
 if __name__ == "__main__":
